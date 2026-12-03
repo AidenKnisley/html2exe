@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hello from HTML2Exe</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <main class="card">
+    <div class="mark">H</div>
+    <p class="eyebrow">YOUR FIRST HTML2EXE APP</p>
+    <h1>Hello, desktop.</h1>
+    <p>This ordinary HTML page is now ready to be packaged as a Linux desktop application.</p>
+    <button id="counter">Clicked 0 times</button>
+    <p class="foot">Built with HTML, CSS, JavaScript, Electron, and a C++ CLI.</p>
+  </main>
+  <script>
+    let count = 0;
+    document.getElementById('counter').addEventListener('click', () => {
+      count += 1;
+      document.getElementById('counter').textContent = `Clicked ${count} times`;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+{
+  "name": "html2exe",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A C++ CLI and Electron GUI for packaging HTML websites as Linux desktop applications.",
+  "main": "electron/main.js",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build:cpp": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build --parallel",
+    "start": "electron .",
+    "gui": "npm run build:cpp && electron .",
+    "dist": "npm run build:cpp && electron-builder --linux AppImage"
+  },
+  "devDependencies": {
+    "electron": "45.6.0",
+    "electron-builder": "26.18.1"
+  },
+  "build": {
+    "appId": "com.html2exe.desktop",
+    "productName": "HTML2Exe",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "electron/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "build/html2exe",
+        "to": "bin/html2exe"
+      }
+    ],
+    "linux": {
+      "target": ["AppImage"],
+      "category": "Development"
+    }
+  }
+}

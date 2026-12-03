@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self';">
+  <title>HTML2Exe</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand-mark">&lt;/&gt;</div>
+      <div class="brand-copy">
+        <h1>HTML2Exe</h1>
+        <p>Wrap a website as a desktop application.</p>
+      </div>
+      <div class="top-tag">C++ CORE <span>·</span> ELECTRON UI</div>
+    </header>
+
+    <section class="intro">
+      <div>
+        <div class="eyebrow">NEW PROJECT</div>
+        <h2>Turn your HTML into an app.</h2>
+        <p>Select a single HTML file or a website folder. HTML2Exe packages the page and its local assets together.</p>
+      </div>
+      <div class="intro-icon" aria-hidden="true">▣</div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div class="step">01</div>
+        <div>
+          <h3>Website source</h3>
+          <p>Choose a file or the folder that contains your site.</p>
+        </div>
+      </div>
+      <div class="source-actions">
+        <button class="button button-secondary" id="choose-file">Choose HTML file</button>
+        <button class="button button-secondary" id="choose-folder">Choose website folder</button>
+      </div>
+      <label class="field-label" for="input-path">Selected source</label>
+      <input id="input-path" class="text-input path-input" type="text" placeholder="No source selected" readonly>
+      <div class="hint">For a folder, HTML2Exe looks for <code>index.html</code>. You can use <code>--entry</code> in the CLI for another entry page.</div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div class="step">02</div>
+        <div>
+          <h3>Application details</h3>
+          <p>Set the desktop name and where the build should be saved.</p>
+        </div>
+      </div>
+      <div class="two-column">
+        <div>
+          <label class="field-label" for="app-name">Application name</label>
+          <input id="app-name" class="text-input" type="text" value="My HTML App" maxlength="64" placeholder="My HTML App">
+        </div>
+        <div>
+          <label class="field-label" for="format">Linux package</label>
+          <select id="format" class="text-input">
+            <option value="appimage">AppImage — portable executable</option>
+            <option value="deb">DEB — Linux Mint / Ubuntu</option>
+            <option value="dir">Folder — unpacked application</option>
+          </select>
+        </div>
+      </div>
+      <label class="field-label" for="output-path">Output folder</label>
+      <div class="input-with-button">
+        <input id="output-path" class="text-input" type="text" placeholder="Choose an output folder" readonly>
+        <button class="button button-quiet" id="choose-output">Browse</button>
+      </div>
+      <label class="field-label" for="icon-path">Optional PNG icon</label>
+      <div class="input-with-button">
+        <input id="icon-path" class="text-input" type="text" placeholder="Use the default Electron icon" readonly>
+        <button class="button button-quiet" id="choose-icon">Browse</button>
+      </div>
+    </section>
+
+    <section class="build-row">
+      <div class="build-copy">
+        <div class="build-state" id="build-state"><span class="state-dot"></span> READY TO BUILD</div>
+        <p id="build-note">The first build downloads Electron and packaging tools.</p>
+      </div>
+      <button class="button button-primary" id="build-button"><span>Build application</span><span class="arrow">→</span></button>
+    </section>
+
+    <section class="console-panel">
+      <div class="console-top">
+        <div class="console-title"><span class="terminal-icon">›_</span> BUILD OUTPUT</div>
+        <button class="clear-button" id="clear-log">Clear</button>
+      </div>
+      <pre id="log-output" aria-live="polite">HTML2Exe is ready. Choose a source to get started.</pre>
+    </section>
+
+    <footer>
+      <span>HTML2Exe <span id="version">0.1.0</span></span>
+      <span>Linux x64 · C++17 · Electron</span>
+    </footer>
+  </main>
+  <script src="renderer.js"></script>
+</body>
+</html>

@@ -128,7 +128,6 @@ The generated website window has `nodeIntegration: false`, `contextIsolation: tr
 
 - Linux builds only; Windows `.exe` and macOS `.app` output are not implemented yet.
 - This creates an Electron desktop wrapper around the HTML site; it does not translate HTML into native machine code.
-- For a folder input, the default entry is `index.html` or `index.htm`. Use `--entry` for another filename.
 - Symlinks, `.git`, and `node_modules` are excluded while copying the website. Keep production assets in ordinary files inside the selected site folder.
 - The setup step installs Electron and electron-builder once in the project. The C++ builder reuses those installed dependencies. If you run the standalone C++ binary without the project's `node_modules`, it falls back to installing the packaging dependencies in its temporary staging folder. Internet access is required for the initial dependency download.
 
